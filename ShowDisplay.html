@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta property="og:title" content="Home - Liam's Portfolio">
+  <meta property="og:description" content="Game Developer | Programmer | Unity & Unreal Enthusiast">
+  <meta property="og:image" content="images/Logo.png">
+  <meta property="og:url" content="https://liamwils20.github.io">
+
+  <link rel="icon" href="Images/1. Logo Img.png">
+  <title>EchoArchive</title>
+  <link rel="stylesheet" href="Style/MainStyle.css" />
+</head>
+<body>
+  <nav>
+    <div class="nav-brand">
+        <img src="Images/2. Banner Img.png" alt="Logo" class="logo">
+    </div>
+  </nav>
+
+  <section class="filters">
+    <div class="filter-controls">
+      <input type="text" id="search" placeholder="Search shows..." />
+      <select id="page">
+        <option value="index.html">Games</option>
+        <option value="FilmDisplay.html">Film</option>
+        <option value="ShowDisplay.html" selected>Shows</option>
+      </select>
+      <select id="platform">
+        <option value="">Platform</option>
+        <option value="Disney+">Disney+</option>
+        <option value="Netflix">Netflix</option>
+        <option value="Prime Video">Prime Video</option>
+        <option value="Paramount+">Paramount+</option>
+        <option value="Apple TV+">Apple TV+</option>
+        <option value="Fox">Fox</option>
+        <option value="ABC">ABC</option>
+        <option value="Sky / NowTV">Sky / NowTV</option>
+      </select>
+      <select id="genre">
+        <option value="">Genre</option>
+        <option value="Action">Action</option>
+        <option value="Survival">Survival</option>
+        <option value="Adventure">Adventure</option>
+        <option value="Romance">Romance</option>
+        <option value="Drama">Drama</option>
+      </select>
+      <select id="status">
+        <option value="">Status</option>
+        <option value="Watched">Watched</option>
+        <option value="Currently Watching">Currently Watching</option>
+        <option value="Queued">Queued</option>
+      </select>
+    </div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="archive.html" id="navArchive" style="display:none;">My Archive</a>
+    </div>
+  </section>
+
+  <section class="game-grid" id="gameGrid">
+    <!-- Cards will be injected here -->
+  </section>
+
+  <script src="JavaScript/ShowCompletion.js"></script>
+  <script src="JavaScript/auth.js"></script>
+  <script>
+    (function(){
+      function updateNav(){
+        try{
+          const user = window.EchoAuth && window.EchoAuth.getCurrentUser && window.EchoAuth.getCurrentUser();
+          const archiveLink = document.getElementById('navArchive');
+          if(user){ if(archiveLink){ archiveLink.style.display='inline-block'; archiveLink.href='archive.html?u='+encodeURIComponent(user.username); } }
+          else { if(archiveLink) archiveLink.style.display='none'; }
+        }catch(e){ }
+      }
+      updateNav(); window.addEventListener('storage', updateNav);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta property="og:title" content="Home - Liam's Portfolio">
+  <meta property="og:description" content="Game Developer | Programmer | Unity & Unreal Enthusiast">
+  <meta property="og:image" content="images/Logo.png">
+  <meta property="og:url" content="https://liamwils20.github.io">
+
+  <link rel="icon" href="Images/1. Logo Img.png">
+  <title>EchoArchive</title>
+  <link rel="stylesheet" href="Style/MainStyle.css" />
+</head>
+<body>
+  <nav>
+    <div class="nav-brand">
+        <img src="Images/2. Banner Img.png" alt="Logo" class="logo">
+    </div>
+  </nav>
+
+  <section class="filters">
+    <div class="filter-controls">
+      <input type="text" id="search" placeholder="Search games..." />
+      <select id="page">
+        <option value="index.html" selected>Games</option>
+        <option value="FilmDisplay.html">Film</option>
+        <option value="ShowDisplay.html">Shows</option>
+      </select>
+      <select id="platform">
+        <option value="">Platform</option>
+        <option value="Xbox">Xbox</option>
+        <option value="PlayStation">PlayStation</option>
+        <option value="Windows">Windows</option>
+        <option value="Linux">Linux</option>
+        <option value="Mac">Mac</option>
+      </select>
+      <select id="genre">
+        <option value="">Genre</option>
+        <option value="RPG">RPG</option>
+        <option value="Action">Action</option>
+        <option value="Survival">Survival</option>
+        <option value="FPS">FPS</option>
+        <option value="Roguelike">Roguelike</option>
+        <option value="Adventure">Adventure</option>
+        <option value="Puzzle">Puzzle</option>
+        <option value="Indie">Indie</option>
+        <option value="Battle Royale">Battle Royale</option>
+        <option value="Free to Play">Free to Play</option>
+      </select>
+      <select id="status">
+        <option value="">Status</option>
+        <option value="100% Completed">100% Completed</option>
+        <option value="Story Completed">Story Completed</option>
+        <option value="Currently Playing">Currently Playing</option>
+        <option value="Queued">Queued</option>
+      </select>
+    </div>
+    <div class="nav-links">
+      <a href="register.html" id="navRegister">Register</a>
+      <a href="login.html" id="navLogin">Login</a>
+      <a href="user.html" id="navMyPage" style="display:none;">My Page</a>
+      <a href="archive.html" id="navArchive" style="display:none;">My Archive</a>
+      <a href="#" id="navLogout" style="display:none;">Logout</a>
+    </div>
+  </section>
+
+  <section class="game-grid" id="gameGrid">
+    <!-- Cards will be injected here -->
+  </section>
+
+  <script src="JavaScript/GameCompletion.js"></script>
+  <script src="JavaScript/auth.js"></script>
+  <script>
+    // Update nav based on auth state
+    (function(){
+      function updateNav(){
+        try{
+          const user = window.EchoAuth && window.EchoAuth.getCurrentUser && window.EchoAuth.getCurrentUser();
+          const login = document.getElementById('navLogin');
+          const register = document.getElementById('navRegister');
+          const mypage = document.getElementById('navMyPage');
+          const logout = document.getElementById('navLogout');
+          if(user){
+            if(login) login.style.display='none';
+            if(register) register.style.display='none';
+            if(mypage){ mypage.style.display='inline-block'; mypage.href='user.html?u='+encodeURIComponent(user.username); }
+            const archiveLink = document.getElementById('navArchive');
+            if(archiveLink){ archiveLink.style.display='inline-block'; archiveLink.href = 'archive.html?u='+encodeURIComponent(user.username); }
+            if(logout){ logout.style.display='inline-block'; logout.addEventListener('click', function(e){ e.preventDefault(); window.EchoAuth.logout(); updateNav(); window.location.href='index.html'; }); }
+          } else {
+            if(login) login.style.display='inline-block';
+            if(register) register.style.display='inline-block';
+            if(mypage) mypage.style.display='none';
+            const archiveLink = document.getElementById('navArchive'); if(archiveLink) archiveLink.style.display='none';
+            if(logout) logout.style.display='none';
+          }
+        }catch(err){ console.error('nav update failed', err); }
+      }
+      // run on load and when storage changes (other tabs)
+      updateNav();
+      window.addEventListener('storage', updateNav);
+    })();
+  </script>
+</body>
+</html>

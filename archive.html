@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>My Archive - EchoArchive</title>
+  <link rel="stylesheet" href="Style/MainStyle.css" />
+</head>
+<body>
+  <nav>
+    <div class="nav-brand">
+        <img src="Images/2. Banner Img.png" alt="Logo" class="logo">
+    </div>
+  </nav>
+
+  <section class="filters">
+    <h2>Your Archive</h2>
+    <div class="filter-controls" style="margin-top:0.5rem;">
+      <input id="search" type="search" placeholder="Search title..." style="padding:0.4rem;" />
+      <select id="type" style="padding:0.4rem;">
+        <option value="">All Types</option>
+        <option value="game">Game</option>
+        <option value="film">Film</option>
+        <option value="show">Show</option>
+      </select>
+      <select id="platform" style="padding:0.4rem;">
+        <option value="">All Platforms</option>
+        <option>Windows</option>
+        <option>Xbox</option>
+        <option>PlayStation</option>
+        <option>Steam</option>
+        <option>Mac</option>
+      </select>
+      <select id="genre" style="padding:0.4rem;">
+        <option value="">All Genres</option>
+        <option>Action</option>
+        <option>RPG</option>
+        <option>Adventure</option>
+        <option>Simulation</option>
+        <option>Indie</option>
+        <option>Casual</option>
+        <option>Open World</option>
+      </select>
+      <select id="status" style="padding:0.4rem;">
+        <option value="">All Statuses</option>
+        <option>Currently Playing</option>
+        <option>100% Completed</option>
+        <option>Story Completed</option>
+        <option>Queued</option>
+      </select>
+      <select id="page" style="padding:0.4rem;">
+        <option value="">Go to...</option>
+        <option value="index.html">Home</option>
+        <option value="archive.html">My Archive</option>
+        <option value="FilmDisplay.html">Films</option>
+        <option value="ShowDisplay.html">Shows</option>
+        <option value="login.html">Login</option>
+      </select>
+      <button id="clearArchive" style="padding:0.4rem;">Clear Archive</button>
+    </div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="archive.html" style="font-weight:700;">My Archive</a>
+    </div>
+  </section>
+
+  <section class="game-grid" id="archiveGrid">
+    <!-- archived items will appear here -->
+  </section>
+
+  <script src="JavaScript/auth.js"></script>
+  <script src="JavaScript/Archive.js"></script>
+</body>
+</html>

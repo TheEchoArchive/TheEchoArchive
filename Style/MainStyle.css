@@ -1,0 +1,318 @@
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #1e1e1e;
+  color: #f0f0f0;
+}
+
+.nav-brand {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem; /* Adjust this value to control spacing */
+}
+
+nav {
+  background-color: #2c2c2c;
+  color: #f0f0f0;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+nav h1 {
+  margin: 0;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1rem;
+}
+
+nav a {
+  color: #f0f0f0;
+  font-size: 30px;
+  text-decoration: none;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+nav a:hover{
+    color: #aeaeae;
+    transform: scale(1.2);
+}
+
+.logo{
+    width: 30%;
+    border-radius: 30px;
+}
+
+.filters {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 2rem;
+  background-color: #2a2a2a;
+  flex-wrap: wrap;
+}
+
+.filter-controls {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.filters .nav-links {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  margin-left: auto;
+}
+
+.filters .nav-links a {
+  color: #f0f0f0;
+  text-decoration: none;
+  font-size: 1rem;
+}
+
+.filters input,
+.filters select {
+  padding: 0.5rem;
+  font-size: 1rem;
+  background-color: #3a3a3a;
+  color: #f0f0f0;
+  border: 1px solid #555;
+  border-radius: 4px;
+}
+
+.filters input::placeholder {
+  color: #ccc;
+}
+
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); /* wider cards */
+  gap: 2rem;
+  padding: 2rem;
+}
+
+.game-card {
+  background-color: #2c2c2c;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 640px;
+}
+
+.game-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.game-info {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 1rem 1.2rem;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+/* Title */
+.game-info h3 {
+  font-size: 1.4rem;
+  color: #00cfcf;
+  margin-bottom: 0.5rem;
+}
+
+/* Metadata */
+.game-info p {
+  margin: 0.3rem 0;
+  font-size: 0.9rem;
+  color: #ccc;
+  line-height: 1.4;
+}
+
+/* Rating Section */
+.rating-section {
+  margin-top: 1rem;
+}
+
+.stars {
+  font-size: 1.4rem;
+  color: gold;
+}
+
+.comment {
+  font-style: italic;
+  color: #ffcc66;
+  font-size: 0.9rem;
+  margin-top: 0.3rem;
+}
+
+/* Status Tag at Bottom */
+.status-tag {
+  margin-top: auto;
+  align-self: flex-start;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  background-color: #00ff99;
+  color: #000;
+  box-shadow: 0 0 10px #00ff99;
+}
+
+/* Status Colors */
+.status-tag.completed {
+  background-color: #00ff99;
+  color: #000;
+  box-shadow: 0 0 10px #00ff99;
+}
+
+.status-tag.queued {
+  background-color: #660000;
+  color: #fff;
+  opacity: 0.6;
+  box-shadow: 0 0 10px #660000;
+}
+
+.status-tag.default {
+  background-color: #555;
+  color: #fff;
+}
+
+.status-tag.gold-completed {
+  background-color: gold;
+  color: #000;
+  box-shadow: 0 0 12px gold;
+  font-weight: bold;
+}
+
+.status-tag.active {
+  background-color: #00bfff;
+  color: #fff;
+  box-shadow: 0 0 12px #00bfff;
+  font-weight: bold;
+}
+
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-top: 0.5rem;
+}
+
+.tag {
+  background-color: #444;
+  color: #f0f0f0;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  display: inline-block;
+}
+
+.archive-btn {
+  margin-top: 0.6rem;
+  padding: 0.5rem 0.8rem;
+  border: none;
+  background: linear-gradient(180deg,#00cfcf,#00a3a3);
+  color: #001;
+  font-weight: 700;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.archive-btn[disabled], .archive-btn[aria-disabled="true"]{
+  opacity: 0.6;
+  cursor: default;
+}
+
+.remove-archive {
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+  border: none;
+  background: #660000;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+
+
+/* Centered page container and auth styles */
+main.user-page,
+main.auth-box {
+  max-width: 900px; /* reasonable reading width */
+  margin: 2rem auto; /* center horizontally and add top/bottom spacing */
+  padding: 1.5rem 1.75rem;
+  background-color: #242424; /* slightly darker pane to separate from page */
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.65);
+  box-sizing: border-box;
+}
+
+/* Auth box specific tweaks */
+main.auth-box {
+  width: calc(100% - 2rem);
+  max-width: 420px; /* smaller, form-focused card */
+  text-align: center;
+  padding: 1.5rem 1.25rem;
+}
+
+main.auth-box h1 { margin-top: 0; color: #00e6e6; }
+main.auth-box form { margin-top: 1rem; }
+main.auth-box label { display: block; text-align: left; margin-bottom: 0.6rem; color: #ddd; }
+main.auth-box input[type="text"],
+main.auth-box input[type="email"],
+main.auth-box input[type="password"],
+main.auth-box textarea {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  margin-top: 0.3rem;
+  background: #2f2f2f;
+  border: 1px solid #444;
+  color: #f0f0f0;
+  border-radius: 6px;
+  box-sizing: border-box;
+}
+
+main.auth-box button {
+  margin-top: 0.75rem;
+  width: 100%;
+  padding: 0.75rem;
+  border: none;
+  background: linear-gradient(180deg,#00cfcf,#00a3a3);
+  color: #001;
+  font-weight: 700;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* User page tweaks */
+main.user-page h1 { margin-top: 0; color: #00e6e6; }
+main.user-page #profile p { color: #ddd; line-height: 1.6; }
+main.user-page a { color: #00cfcf; }
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .logo { width: 48%; }
+  .filters { padding: 0.75rem 1rem; }
+  main.user-page, main.auth-box { margin: 1rem; padding: 1rem; }
+  nav { padding: 0.75rem 1rem; }
+}
+
+
+
